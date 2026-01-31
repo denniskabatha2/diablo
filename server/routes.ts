@@ -195,5 +195,17 @@ export async function registerRoutes(
     res.json({ conversation, messages });
   });
 
+  // Seed a welcome conversation if none exist
+  try {
+    const existing = await storage.getConversations();
+    if (existing.length === 0) {
+      const conv = await storage.createConversation("Welcome to FanakaLabs");
+      await storage.addMessage(conv.id, "assistant", "Welcome to FanakaLabs! I am your local System Architect. I can help you plan your project, write code, and execute terminal commands.\n\nTo get started, try asking me to create a file or explain the project structure.");
+      console.log("Seeded welcome conversation");
+    }
+  } catch (err) {
+    console.error("Failed to seed database:", err);
+  }
+
   return httpServer;
 }
