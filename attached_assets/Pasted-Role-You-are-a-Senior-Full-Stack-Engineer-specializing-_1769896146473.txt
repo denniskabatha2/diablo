@@ -1,0 +1,42 @@
+Role: You are a Senior Full-Stack Engineer specializing in AI Orchestration and Systems Programming.
+
+Objective: Build a self-hosting web-based IDE (similar to Replit) that runs on my local Ubuntu machine and uses my local Ollama LLMs (dolphin-llama3 and gemma2:2b) as the reasoning engine.
+
+Core Requirements:
+
+Backend (Python/FastAPI): Create a server that interfaces with the Ubuntu terminal using the subprocess module. It must be able to create, read, update, and delete (CRUD) files and folders in a specific workspace directory.
+
+AI Integration: Use the ollama python library to connect to my local models. Implement a "System Architect" logic where the AI first plans the file structure before writing code to prevent confusion.
+
+Frontend (HTML/CSS/JS): Build a clean dashboard with:
+
+A file tree sidebar.
+
+A code editor window (using Monaco or CodeMirror).
+
+A terminal output emulator.
+
+A chat interface to send prompts to the local LLM.
+
+Terminal & Execution: The system must be able to run npm, pip, and python commands directly on my Ubuntu host via the backend and return the logs to the frontend.
+
+State Management: Implement a JSON-based "Memory" or "Context Map" so the AI stays aware of the entire project structure as it grows.
+
+Technical Constraints:
+
+Use localhost:11434 for the Ollama API calls.
+
+Ensure all file operations are scoped to a /workspace folder for safety.
+
+Use WebSockets (FastAPI-users or Socket.io) for real-time terminal streaming.
+
+Deliverable: Start by generating the backend file structure and the main app.py that handles the LLM-to-Terminal bridge.
+
+Why this works for your local setup
+Ollama Connectivity: Since you are running dolphin-llama3 and gemma2, your agent needs to know that these are served via a local API (usually port 11434).
+
+Context Control: By asking for a "JSON-based Context Map," you prevent the AI from "forgetting" what it wrote in index.html while it's working on server.js.
+
+Full-Stack Capability: It forces the agent to build the "plumbing" (the terminal bridge) before the "decoration" (the UI).
+
+A
